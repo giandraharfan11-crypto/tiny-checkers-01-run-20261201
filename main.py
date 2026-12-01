@@ -15,7 +15,7 @@ for i in range(32):
    a,b=r+2*d,c+2*e
    if 1<=a<=8 and 0<=b<=7 and(a+b)%2:j.append((I(r+d,c+e),I(a,b),d))
  S.append(s);J.append(j)
-B=32000;T={};H={};L={};D=[0]
+B=40000;T={};H={};L={};D=[0]
 class X(Exception):pass
 def V(b,s):
  t=0;n=0
@@ -31,8 +31,7 @@ def f(b,i,p,s,h,c,o):
  v=0
  for m,l,d in J[i]:
   if b[m]*s<0 and b[l]==0 and(abs(p)==2 or d==s):
-   q=l//4+1
-   if abs(p)==1 and q==(8 if s>0 else 1):o.append((h+(l,),c+(m,)));v=1;continue
+   if abs(p)==1 and(l>27 if s>0 else l<4):o.append((h+(l,),c+(m,)));v=1;continue
    z=b[:];z[i]=0;z[m]=0;z[l]=p;f(z,l,p,s,h+(l,),c+(m,),o);v=1
  if not v and len(h)>1:o.append((h,c))
 def G(b,s):
@@ -48,20 +47,19 @@ def G(b,s):
 def A(b,m):
  h,c=m;z=b[:];p=z[h[0]];z[h[0]]=0
  for q in c:z[q]=0
- q=h[-1]//4+1
- if abs(p)==1 and q==(8 if p>0 else 1):p*=2
+ if abs(p)==1 and(h[-1]>27 if p>0 else h[-1]<4):p*=2
  z[h[-1]]=p;return z
 def Q(b,s,a,e,n,q):
  D[0]+=1
  if D[0]>B:raise X
- t=V(b,s)
- if t>=e:return e
- if t>a:a=t
- if q>24 or n>=40:return a
+ if q>24 or n>=40:return V(b,s)
  o=[]
  for i,p in enumerate(b):
   if p*s>0:f(b,i,p,s,(i,),(),o)
- if not o:return a
+ if not o:
+  t=V(b,s)
+  if t>=e:return e
+  return t if t>a else a
  o.sort(key=lambda m:-len(m[1]))
  for m in o:
   t=-Q(A(b,m),-s,-e,-a,0,q+1)
