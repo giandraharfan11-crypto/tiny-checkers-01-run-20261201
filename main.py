@@ -15,7 +15,7 @@ for i in range(32):
    a,b=r+2*d,c+2*e
    if 1<=a<=8 and 0<=b<=7 and(a+b)%2:j.append((I(r+d,c+e),I(a,b),d))
  S.append(s);J.append(j)
-B=40000;T={};H={};L={};D=[0]
+B=48000;T={};H={};L={};D=[0]
 class X(Exception):pass
 def V(b,s):
  t=0;n=0
